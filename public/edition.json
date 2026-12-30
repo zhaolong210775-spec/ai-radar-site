@@ -1,0 +1,55 @@
+{
+  "version": "96fcb8f855891e4cae63",
+  "updatedAt": "2026-12-30T16:24:39+08:00",
+  "latest": "archive/2026/12/30/161811-daily-001/",
+  "entries": {
+    "2026-12-30-161811-daily-001": {
+      "title": "AI 早报 · 2026年12月30日",
+      "date": "2026-12-30",
+      "type": "早报",
+      "url": "archive/2026/12/30/161811-daily-001/"
+    },
+    "2026-12-30-161811-daily-001#xiaomi-robotics-2": {
+      "title": "小米展示工厂机器人连续折盒 20 小时",
+      "date": "2026-12-30",
+      "type": "资讯",
+      "url": "archive/2026/12/30/161811-daily-001/#xiaomi-robotics-2"
+    },
+    "2026-12-30-161811-daily-001#claude-desktop-fraud-test": {
+      "title": "Claude Desktop 停止反欺诈测试，Anthropic 建议更新",
+      "date": "2026-12-30",
+      "type": "资讯",
+      "url": "archive/2026/12/30/161811-daily-001/#claude-desktop-fraud-test"
+    },
+    "2026-12-30-161811-daily-001#thysrael-horizon": {
+      "title": "Thysrael/Horizon",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/161811-daily-001/#thysrael-horizon"
+    },
+    "2026-12-30-161811-daily-001#nousresearch-hermes-agent": {
+      "title": "NousResearch/hermes-agent",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/161811-daily-001/#nousresearch-hermes-agent"
+    },
+    "2026-12-30-161811-daily-001#infiniflow-ragflow": {
+      "title": "infiniflow/ragflow",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/161811-daily-001/#infiniflow-ragflow"
+    },
+    "2026-12-30-161811-daily-001#realcodebench": {
+      "title": "RealCodeBench 把编程智能体放进 100 个多轮场景",
+      "date": "2026-12-30",
+      "type": "跟进",
+      "url": "archive/2026/12/30/161811-daily-001/#realcodebench"
+    },
+    "2026-12-30-161811-daily-001#llama-cpp-b13810": {
+      "title": "llama.cpp b13810 改善单图编码耗时",
+      "date": "2026-12-30",
+      "type": "跟进",
+      "url": "archive/2026/12/30/161811-daily-001/#llama-cpp-b13810"
+    }
+  }
+}
