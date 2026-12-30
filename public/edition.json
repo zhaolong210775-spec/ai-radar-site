@@ -1,8 +1,68 @@
 {
-  "version": "77e4923bb66585a4eb4c",
-  "updatedAt": "2026-12-30T16:42:31+08:00",
-  "latest": "archive/2026/12/30/161811-daily-001/",
+  "version": "2c5e9be6296d64e9af30",
+  "updatedAt": "2026-12-30T17:23:48+08:00",
+  "latest": "archive/2026/12/30/172348-topic-002/",
   "entries": {
+    "2026-12-30-172348-topic-002": {
+      "title": "程序员怎么选 Skill、MCP 和编辑器插件",
+      "date": "2026-12-30",
+      "type": "专题",
+      "url": "archive/2026/12/30/172348-topic-002/"
+    },
+    "2026-12-30-172348-topic-002#systematic-debugging": {
+      "title": "Superpowers · 先复现，再验证",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/172348-topic-002/#systematic-debugging"
+    },
+    "2026-12-30-172348-topic-002#code-review": {
+      "title": "Code Review Skill · 分开查规范和需求",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/172348-topic-002/#code-review"
+    },
+    "2026-12-30-172348-topic-002#react-best-practices": {
+      "title": "Vercel React Best Practices · 检查性能改动",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/172348-topic-002/#react-best-practices"
+    },
+    "2026-12-30-172348-topic-002#context7": {
+      "title": "Context7 · 按锁文件查依赖文档",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/172348-topic-002/#context7"
+    },
+    "2026-12-30-172348-topic-002#playwright-cli-and-mcp": {
+      "title": "Playwright · 固定流程用 CLI，连续探索用 MCP",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/172348-topic-002/#playwright-cli-and-mcp"
+    },
+    "2026-12-30-172348-topic-002#chrome-devtools-mcp": {
+      "title": "Chrome DevTools MCP · 排查网络与性能",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/172348-topic-002/#chrome-devtools-mcp"
+    },
+    "2026-12-30-172348-topic-002#github-mcp": {
+      "title": "GitHub MCP Server · 需要跨资源取数时再接",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/172348-topic-002/#github-mcp"
+    },
+    "2026-12-30-172348-topic-002#codex-plugin": {
+      "title": "Codex 插件 · 让客户端复用一组能力",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/172348-topic-002/#codex-plugin"
+    },
+    "2026-12-30-172348-topic-002#editor-integrations": {
+      "title": "编辑器插件 · 审 PR、调测试、发 HTTP 请求",
+      "date": "2026-12-30",
+      "type": "开源项目",
+      "url": "archive/2026/12/30/172348-topic-002/#editor-integrations"
+    },
     "2026-12-30-161811-daily-001": {
       "title": "AI 早报 · 2026 年 12 月 30 日",
       "date": "2026-12-30",
