@@ -222,7 +222,9 @@
       fresh.querySelector('.section-head a').textContent = current ? '当日归档 ↗' : '最近归档 ↗';
     }
     try {
-      const response = await fetch(new URL('edition.json', base), { cache: 'no-store' });
+      const manifest = new URL('edition.json', base);
+      manifest.searchParams.set('check', String(Math.floor(Date.now() / 60000)));
+      const response = await fetch(manifest, { cache: 'no-store' });
       if (!response.ok) throw new Error('Edition unavailable');
       const edition = await response.json();
       if (favoriteSearch) {
