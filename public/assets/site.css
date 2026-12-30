@@ -48,6 +48,7 @@ p {overflow-wrap:anywhere}
 .eyebrow {font-size:.79rem;color:var(--accent);font-weight:700;letter-spacing:.055em}
 .eyebrow span {color:var(--muted)}
 .hero h1 {margin:12px 0 16px;font-size:clamp(2rem,4.3vw,3.85rem);line-height:1.12;letter-spacing:-.045em;text-wrap:balance}
+.keep-word {white-space:nowrap}
 .standfirst {font-size:1.02rem;color:var(--muted);line-height:1.8;max-width:49em}
 .hero-actions {display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-top:24px}
 .primary {display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);border-radius:8px;padding:10px 16px;min-height:44px;font-weight:700;font-size:.9rem}

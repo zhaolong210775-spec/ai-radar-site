@@ -41,8 +41,9 @@
   }
 
   function matches(value, query) {
-    const text = normalized(value);
-    return normalized(query).split(/\s+/).every(word => text.includes(word));
+    const words = value => normalized(value).replace(/[._/-]+/g, ' ').trim();
+    const text = words(value);
+    return words(query).split(/\s+/).every(word => text.includes(word));
   }
 
   function updateButtons() {
@@ -205,6 +206,8 @@
     search.addEventListener('input', filter);
     tag.addEventListener('change', filter);
     filter();
+    search.disabled = false;
+    tag.disabled = false;
   }
 
   async function checkEdition() {
