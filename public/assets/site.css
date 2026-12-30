@@ -1,11 +1,12 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg:#fff; --surface:#f5f8f6; --panel:#edf6f0; --ink:#142820;
   --muted:#50645a; --line:#dce7df; --accent:#006a54; --on-accent:#fff;
   --gold:#8a5700; --gold-bg:#fff3d6; --ring:#198168;
   font: 16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
 }
 @media(prefers-color-scheme:dark) { :root:not([data-theme=light]) {
+  color-scheme:dark;
   --bg:#111a16; --surface:#19251f; --panel:#1e3027; --ink:#ebf5ed; --muted:#afc2b6;
   --line:#32483b; --accent:#87dfbb; --on-accent:#13261f; --gold:#ffd37a; --gold-bg:#3b2d14; --ring:#9befc9;
 } }

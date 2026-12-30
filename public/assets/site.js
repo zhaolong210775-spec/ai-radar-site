@@ -9,6 +9,7 @@
   let noticeTimer;
   let dismissedVersion;
   let lastCheck = 0;
+  const beijingDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' });
 
   function announce(message) {
     const notice = $('#notice');
@@ -213,6 +214,13 @@
   async function checkEdition() {
     if (Date.now() - lastCheck < 15000) return;
     lastCheck = Date.now();
+    const fresh = $('[data-fresh-date]');
+    if (fresh) {
+      const current = beijingDate.format(new Date()) === fresh.dataset.freshDate;
+      fresh.querySelector('.entries').hidden = !current;
+      fresh.querySelector('[data-fresh-empty]').hidden = current;
+      fresh.querySelector('.section-head a').textContent = current ? '当日归档 ↗' : '最近归档 ↗';
+    }
     try {
       const response = await fetch(new URL('edition.json', base), { cache: 'no-store' });
       if (!response.ok) throw new Error('Edition unavailable');
@@ -224,7 +232,9 @@
       }
       if (edition.version !== document.documentElement.dataset.version && edition.version !== dismissedVersion) {
         const link = $('[data-new-edition]');
-        link.href = new URL(edition.latest, base);
+        const destination = new URL(edition.latest, base);
+        destination.searchParams.set('v', edition.version);
+        link.href = destination;
         $('#update').hidden = false;
         $('#dismiss-update').onclick = () => { dismissedVersion = edition.version; $('#update').hidden = true; };
       }
