@@ -1,8 +1,74 @@
 {
-  "version": "2c5e9be6296d64e9af30",
-  "updatedAt": "2026-12-30T17:23:48+08:00",
-  "latest": "archive/2026/12/30/172348-topic-002/",
+  "version": "a85a742218f871e3ca53",
+  "updatedAt": "2027-01-01T16:58:05+08:00",
+  "latest": "archive/2027/01/01/160411-query-001/",
   "entries": {
+    "2027-01-01-160411-query-001": {
+      "title": "AI 雷达 · 2027 年 1 月 1 日",
+      "date": "2027-01-01",
+      "type": "即时查询",
+      "url": "archive/2027/01/01/160411-query-001/"
+    },
+    "2027-01-01-160411-query-001#desktop-privacy": {
+      "title": "ChatGPT/Codex 桌面端被报告在关闭相关选项后仍发送本地差异",
+      "date": "2027-01-01",
+      "type": "资讯",
+      "url": "archive/2027/01/01/160411-query-001/#desktop-privacy"
+    },
+    "2027-01-01-160411-query-001#grok-5-beta": {
+      "title": "Grok 5 Beta 开放申请",
+      "date": "2027-01-01",
+      "type": "资讯",
+      "url": "archive/2027/01/01/160411-query-001/#grok-5-beta"
+    },
+    "2027-01-01-160411-query-001#river-1-base": {
+      "title": "River 发布开放权重基础模型 River-1-Base",
+      "date": "2027-01-01",
+      "type": "资讯",
+      "url": "archive/2027/01/01/160411-query-001/#river-1-base"
+    },
+    "2027-01-01-160411-query-001#hn-snapshot": {
+      "title": "HN 讨论快照",
+      "date": "2027-01-01",
+      "type": "资讯",
+      "url": "archive/2027/01/01/160411-query-001/#hn-snapshot"
+    },
+    "2027-01-01-160411-query-001#mattpocock-skills": {
+      "title": "mattpocock/skills",
+      "date": "2027-01-01",
+      "type": "开源项目",
+      "url": "archive/2027/01/01/160411-query-001/#mattpocock-skills"
+    },
+    "2027-01-01-160411-query-001#mineru": {
+      "title": "opendatalab/MinerU",
+      "date": "2027-01-01",
+      "type": "开源项目",
+      "url": "archive/2027/01/01/160411-query-001/#mineru"
+    },
+    "2027-01-01-160411-query-001#minicpm-o": {
+      "title": "OpenBMB/MiniCPM-o",
+      "date": "2027-01-01",
+      "type": "开源项目",
+      "url": "archive/2027/01/01/160411-query-001/#minicpm-o"
+    },
+    "2027-01-01-160411-query-001#desktop-privacy-followup": {
+      "title": "桌面应用隐私",
+      "date": "2027-01-01",
+      "type": "跟进",
+      "url": "archive/2027/01/01/160411-query-001/#desktop-privacy-followup"
+    },
+    "2027-01-01-160411-query-001#coding-agent-followup": {
+      "title": "编程智能体评测",
+      "date": "2027-01-01",
+      "type": "跟进",
+      "url": "archive/2027/01/01/160411-query-001/#coding-agent-followup"
+    },
+    "2027-01-01-160411-query-001#china-vision-followup": {
+      "title": "国内视觉模型线索，12 月 31 日",
+      "date": "2027-01-01",
+      "type": "跟进",
+      "url": "archive/2027/01/01/160411-query-001/#china-vision-followup"
+    },
     "2026-12-30-172348-topic-002": {
       "title": "程序员怎么选 Skill、MCP 和编辑器插件",
       "date": "2026-12-30",
