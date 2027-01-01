@@ -7,10 +7,6 @@
   let records = {};
   let catalog = {};
   let noticeTimer;
-  let dismissedVersion;
-  let lastCheck = 0;
-  const beijingDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' });
-
   function announce(message) {
     const notice = $('#notice');
     notice.textContent = message;
@@ -37,16 +33,6 @@
     };
   }
 
-  function normalized(value) {
-    return value.normalize('NFKC').toLocaleLowerCase('zh-CN').trim();
-  }
-
-  function matches(value, query) {
-    const words = value => normalized(value).replace(/[._/-]+/g, ' ').trim();
-    const text = words(value);
-    return words(query).split(/\s+/).every(word => text.includes(word));
-  }
-
   function updateButtons() {
     document.querySelectorAll('[data-save]').forEach(button => {
       const selected = Object.hasOwn(records, button.dataset.save);
@@ -66,28 +52,11 @@
   function renderFavorites() {
     const list = $('#favorites-list');
     if (!list) return;
-    const type = $('#favorites-type');
-    const selected = type.value;
     const entries = Object.entries(records).map(([id, when]) => ({ id, when, ...(catalog[id] ?? entryFromId(id)) }));
-    const types = [...new Set(entries.map(item => item.type))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
-    type.replaceChildren(new Option('全部类型', ''), ...types.map(name => new Option(name, name)));
-    type.value = types.includes(selected) ? selected : '';
-    const query = $('#favorites-search').value;
-    const visible = entries.filter(item => (!type.value || item.type === type.value) && matches(item.title, query));
-    visible.sort((a, b) => b.when.localeCompare(a.when) || a.id.localeCompare(b.id));
+    entries.sort((a, b) => b.when.localeCompare(a.when) || a.id.localeCompare(b.id));
     list.replaceChildren();
-    $('#favorites-status').textContent = entries.length ? '显示 ' + visible.length + ' 条，共 ' + entries.length + ' 条收藏' : '';
-    if (!visible.length) {
-      const empty = element('div', entries.length ? '没有匹配的收藏。' : '还没有收藏。到首页或正文点击「☆ 收藏」。', 'empty');
-      if (!entries.length) {
-        const home = element('a', '返回首页 →');
-        home.href = base;
-        empty.append(element('p', ''));
-        empty.lastChild.append(home);
-      }
-      list.append(empty);
-    }
-    for (const item of visible) {
+    if (!entries.length) list.append(element('p', '还没有收藏。', 'empty'));
+    for (const item of entries) {
       const card = element('article', '', 'entry');
       const text = element('div', '', 'entry-text');
       const title = element('h3', '');
@@ -145,13 +114,10 @@
     }
     renderFavorites();
     updateButtons();
-    if (!button.isConnected) $('#favorites-search')?.focus({ preventScroll: true });
+    if (!button.isConnected) $('#favorites-list')?.focus({ preventScroll: true });
     announce(selected ? '已取消收藏' : '已收藏');
   });
 
-  const favoriteSearch = $('#favorites-search');
-  favoriteSearch?.addEventListener('input', () => { renderFavorites(); updateButtons(); });
-  $('#favorites-type')?.addEventListener('change', () => { renderFavorites(); updateButtons(); });
   window.addEventListener('storage', event => {
     if (event.key === storageKey || event.key === null) refreshFavorites();
   });
@@ -175,108 +141,15 @@
     updateThemeButton();
   });
 
-  const search = $('#search');
-  if (search) {
-    const tag = $('#tag');
-    const params = new URL(location.href).searchParams;
-    search.value = params.get('q') || '';
-    tag.value = params.get('tag') || '';
-    if (!tag.value) tag.selectedIndex = 0;
-    const rows = [...document.querySelectorAll('[data-search-row]')].map(row => ({
-      row, tags: JSON.parse(row.dataset.tags), text: row.textContent + ' ' + JSON.parse(row.dataset.tags).join(' '),
-    }));
-    const filter = () => {
-      const query = search.value.trim();
-      let count = 0;
-      for (const entry of rows) {
-        const visible = (!tag.value || entry.tags.includes(tag.value)) && matches(entry.text, query);
-        entry.row.hidden = !visible;
-        if (visible) count++;
-        const details = entry.row.querySelector('details');
-        details.open = Boolean(query || tag.value);
-      }
-      $('#search-empty').hidden = Boolean(count);
-      $('#results-count').textContent = '找到 ' + count + ' 份记录';
-      const url = new URL(location.href);
-      for (const [key, value] of [['q', query], ['tag', tag.value]]) {
-        if (value) url.searchParams.set(key, value);
-        else url.searchParams.delete(key);
-      }
-      if (url.href !== location.href) history.replaceState(null, '', url);
-    };
-    search.addEventListener('input', filter);
-    tag.addEventListener('change', filter);
-    filter();
-    search.disabled = false;
-    tag.disabled = false;
-  }
-
-  const homeDaily = $('[data-home-daily]');
-  const dailyPanels = [...document.querySelectorAll('[data-daily-date]')];
-  const dailyHistory = [...document.querySelectorAll('[data-daily-history]')];
-  let dayTimer;
-
-  function updateHomeDate() {
-    if (!homeDaily) return;
-    const now = new Date();
-    const today = beijingDate.format(now);
-    if (homeDaily.dataset.beijingDate !== today) {
-      homeDaily.dataset.beijingDate = today;
-      const selected = dailyPanels.find(panel => panel.dataset.dailyDate <= today);
-      const current = selected?.dataset.dailyDate === today;
-      for (const panel of dailyPanels) panel.hidden = panel !== selected;
-      for (const entry of dailyHistory) {
-        entry.hidden = !selected || entry.dataset.dailyHistory >= selected.dataset.dailyDate;
-      }
-      $('[data-daily-status]').textContent = current ? '今日早报' : '今日早报待发布';
-      $('[data-daily-fallback]').hidden = current || !selected;
-      $('[data-daily-empty]').hidden = Boolean(selected);
-      $('[data-daily-history-empty]').hidden = dailyHistory.some(entry => !entry.hidden);
-    }
-    const fresh = $('[data-fresh-date]');
-    if (fresh) {
-      const current = today === fresh.dataset.freshDate;
-      fresh.querySelector('.entries').hidden = !current;
-      fresh.querySelector('[data-fresh-empty]').hidden = current;
-      fresh.querySelector('.section-head a').textContent = current ? '当日归档 ↗' : '最近归档 ↗';
-    }
-    clearTimeout(dayTimer);
-    const midnight = Date.parse(today + 'T00:00:00+08:00') + 86400000;
-    dayTimer = setTimeout(updateHomeDate, Math.max(1, midnight - Date.now()));
-  }
-
-  async function checkEdition() {
-    if (Date.now() - lastCheck < 15000) return;
-    lastCheck = Date.now();
-    try {
-      const manifest = new URL('edition.json', base);
-      manifest.searchParams.set('check', String(Math.floor(Date.now() / 60000)));
-      const response = await fetch(manifest, { cache: 'no-store' });
-      if (!response.ok) throw new Error('Edition unavailable');
-      const edition = await response.json();
-      if (favoriteSearch) {
+  if ($('#favorites-list')) {
+    fetch(new URL('edition.json', base), { cache: 'no-cache' })
+      .then(response => response.json())
+      .then(edition => {
         catalog = edition.entries;
-        renderFavorites();
-        updateButtons();
-      }
-      if (edition.version !== document.documentElement.dataset.version && edition.version !== dismissedVersion) {
-        const link = $('[data-new-edition]');
-        const destination = new URL(homeDaily ? './' : edition.latest, base);
-        destination.searchParams.set('v', edition.version);
-        link.href = destination;
-        $('#update').hidden = false;
-        $('#dismiss-update').onclick = () => { dismissedVersion = edition.version; $('#update').hidden = true; };
-      }
-    } catch {
-      if (favoriteSearch && !Object.keys(catalog).length && Object.keys(records).length) {
+        refreshFavorites();
+      })
+      .catch(() => {
         $('#favorites-status').textContent = '暂时无法加载收藏标题，仍可打开保存的原文。';
-      }
-    }
+      });
   }
-  updateHomeDate();
-  checkEdition();
-  setInterval(checkEdition, 90000);
-  const refreshPage = () => { updateHomeDate(); checkEdition(); };
-  window.addEventListener('pageshow', refreshPage);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPage(); });
 })();
