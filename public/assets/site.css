@@ -77,6 +77,9 @@ p {overflow-wrap:anywhere}
 .radar-art b:nth-of-type(3) {top:68%;left:30%;opacity:.45}
 .home-grid {display:grid;grid-template-columns:minmax(0,2.14fr) minmax(0,1fr);gap:35px}
 .home-grid section {margin-top:34px}
+.daily-details section {margin-top:24px}
+[data-daily-fallback] {margin-bottom:10px}
+[data-daily-history] > small {font-variant-numeric:tabular-nums;white-space:normal;text-align:right}
 .section-head {display:flex;justify-content:space-between;align-items:baseline;gap:8px 12px;margin-bottom:11px}
 .section-head h2,.calendar h2 {font-size:1.38rem;letter-spacing:-.03em}
 .section-head p {color:var(--muted);font-size:.79rem;margin-top:4px}

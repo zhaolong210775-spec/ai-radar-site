@@ -211,16 +211,43 @@
     tag.disabled = false;
   }
 
-  async function checkEdition() {
-    if (Date.now() - lastCheck < 15000) return;
-    lastCheck = Date.now();
+  const homeDaily = $('[data-home-daily]');
+  const dailyPanels = [...document.querySelectorAll('[data-daily-date]')];
+  const dailyHistory = [...document.querySelectorAll('[data-daily-history]')];
+  let dayTimer;
+
+  function updateHomeDate() {
+    if (!homeDaily) return;
+    const now = new Date();
+    const today = beijingDate.format(now);
+    if (homeDaily.dataset.beijingDate !== today) {
+      homeDaily.dataset.beijingDate = today;
+      const selected = dailyPanels.find(panel => panel.dataset.dailyDate <= today);
+      const current = selected?.dataset.dailyDate === today;
+      for (const panel of dailyPanels) panel.hidden = panel !== selected;
+      for (const entry of dailyHistory) {
+        entry.hidden = !selected || entry.dataset.dailyHistory >= selected.dataset.dailyDate;
+      }
+      $('[data-daily-status]').textContent = current ? '今日早报' : '今日早报待发布';
+      $('[data-daily-fallback]').hidden = current || !selected;
+      $('[data-daily-empty]').hidden = Boolean(selected);
+      $('[data-daily-history-empty]').hidden = dailyHistory.some(entry => !entry.hidden);
+    }
     const fresh = $('[data-fresh-date]');
     if (fresh) {
-      const current = beijingDate.format(new Date()) === fresh.dataset.freshDate;
+      const current = today === fresh.dataset.freshDate;
       fresh.querySelector('.entries').hidden = !current;
       fresh.querySelector('[data-fresh-empty]').hidden = current;
       fresh.querySelector('.section-head a').textContent = current ? '当日归档 ↗' : '最近归档 ↗';
     }
+    clearTimeout(dayTimer);
+    const midnight = Date.parse(today + 'T00:00:00+08:00') + 86400000;
+    dayTimer = setTimeout(updateHomeDate, Math.max(1, midnight - Date.now()));
+  }
+
+  async function checkEdition() {
+    if (Date.now() - lastCheck < 15000) return;
+    lastCheck = Date.now();
     try {
       const manifest = new URL('edition.json', base);
       manifest.searchParams.set('check', String(Math.floor(Date.now() / 60000)));
@@ -234,7 +261,7 @@
       }
       if (edition.version !== document.documentElement.dataset.version && edition.version !== dismissedVersion) {
         const link = $('[data-new-edition]');
-        const destination = new URL(edition.latest, base);
+        const destination = new URL(homeDaily ? './' : edition.latest, base);
         destination.searchParams.set('v', edition.version);
         link.href = destination;
         $('#update').hidden = false;
@@ -246,7 +273,10 @@
       }
     }
   }
+  updateHomeDate();
   checkEdition();
   setInterval(checkEdition, 90000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkEdition(); });
+  const refreshPage = () => { updateHomeDate(); checkEdition(); };
+  window.addEventListener('pageshow', refreshPage);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPage(); });
 })();
