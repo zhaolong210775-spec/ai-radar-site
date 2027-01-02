@@ -1,8 +1,68 @@
 {
-  "version": "c47251abe42e8db22917",
-  "updatedAt": "2027-01-01T17:45:33+08:00",
-  "latest": "archive/2027/01/01/160411-query-001/",
+  "version": "0e0ecbdeaa83732c431b",
+  "updatedAt": "2027-01-02T09:25:27+08:00",
+  "latest": "archive/2027/01/02/090700-daily-001/",
   "entries": {
+    "2027-01-02-090700-daily-001": {
+      "title": "AI 早报 · 2027 年 1 月 2 日",
+      "date": "2027-01-02",
+      "type": "早报",
+      "url": "archive/2027/01/02/090700-daily-001/"
+    },
+    "2027-01-02-090700-daily-001#grok-5-beta": {
+      "title": "Grok 5 Beta 跟进 · 试用门槛与计费",
+      "date": "2027-01-02",
+      "type": "资讯",
+      "url": "archive/2027/01/02/090700-daily-001/#grok-5-beta"
+    },
+    "2027-01-02-090700-daily-001#claude-sift": {
+      "title": "Claude 误传聊天标题和有限位置数据",
+      "date": "2027-01-02",
+      "type": "资讯",
+      "url": "archive/2027/01/02/090700-daily-001/#claude-sift"
+    },
+    "2027-01-02-090700-daily-001#mcp-servers": {
+      "title": "MCP 官方服务器 v2.11.0",
+      "date": "2027-01-02",
+      "type": "资讯",
+      "url": "archive/2027/01/02/090700-daily-001/#mcp-servers"
+    },
+    "2027-01-02-090700-daily-001#mattpocock-skills": {
+      "title": "mattpocock/skills",
+      "date": "2027-01-02",
+      "type": "开源项目",
+      "url": "archive/2027/01/02/090700-daily-001/#mattpocock-skills"
+    },
+    "2027-01-02-090700-daily-001#skill-evaluator": {
+      "title": "NVIDIA/SkillEvaluator",
+      "date": "2027-01-02",
+      "type": "开源项目",
+      "url": "archive/2027/01/02/090700-daily-001/#skill-evaluator"
+    },
+    "2027-01-02-090700-daily-001#trellis-3": {
+      "title": "microsoft/TRELLIS.3",
+      "date": "2027-01-02",
+      "type": "开源项目",
+      "url": "archive/2027/01/02/090700-daily-001/#trellis-3"
+    },
+    "2027-01-02-090700-daily-001#codex-desktop": {
+      "title": "Codex Desktop 数据边界",
+      "date": "2027-01-02",
+      "type": "跟进",
+      "url": "archive/2027/01/02/090700-daily-001/#codex-desktop"
+    },
+    "2027-01-02-090700-daily-001#skill-supply-chain": {
+      "title": "Skills 供应链投毒",
+      "date": "2027-01-02",
+      "type": "跟进",
+      "url": "archive/2027/01/02/090700-daily-001/#skill-supply-chain"
+    },
+    "2027-01-02-090700-daily-001#assistant-labeling": {
+      "title": "端侧助手标识规范",
+      "date": "2027-01-02",
+      "type": "跟进",
+      "url": "archive/2027/01/02/090700-daily-001/#assistant-labeling"
+    },
     "2027-01-01-160411-query-001": {
       "title": "AI 雷达 · 2027 年 1 月 1 日",
       "date": "2027-01-01",

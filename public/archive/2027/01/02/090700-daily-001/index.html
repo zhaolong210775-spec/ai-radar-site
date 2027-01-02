@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN" data-base="../../../../../" data-version="afbdcc6930f74a66-0e0ecbdeaa83732c431b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>AI 早报 · 2027 年 1 月 2 日 · 小闻</title>
+<link rel="icon" href="../../../../../assets/radar.svg" type="image/svg+xml">
+<script src="../../../../../assets/theme.js?v=afbdcc6930f74a66-0e0ecbdeaa83732c431b"></script>
+<link rel="stylesheet" href="../../../../../assets/site.css?v=afbdcc6930f74a66-0e0ecbdeaa83732c431b">
+<script src="../../../../../assets/site.js?v=afbdcc6930f74a66-0e0ecbdeaa83732c431b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="site-header"><div class="wrap header-grid">
+<a class="brand" href="../../../../../"><img src="../../../../../assets/radar.svg" width="34" height="34" alt=""><span>小闻<small>AI RADAR</small></span></a>
+<nav aria-label="主导航"><a href="../../../../../" aria-current="page">按天归档</a><a href="../../../../../favorites/">我的收藏</a></nav><button type="button" class="theme" id="theme" aria-label="切换深色模式" aria-pressed="false">◐</button>
+</div></header>
+
+<main id="main" class="wrap"><div class="reading"><div class="breadcrumbs"><a class="" href="../../../../../archive/">归档</a> <span>/</span> <a class="" href="../">2027-01-02</a></div>
+<div class="page-head"><div class="eyebrow">早报</div><h1>AI 早报 · 2027 年 1 月 2 日</h1>
+</div>
+<div class="article-meta"><button type="button" class="star" data-save="2027-01-02-090700-daily-001" aria-pressed="false" disabled>☆ 收藏</button></div>
+<nav class="contents" aria-label="本期目录"><a class="" href="#section-1">今天最值得看</a><a class="" href="#section-2">AI 大事</a><a class="" href="#section-3">GitHub 热榜</a><a class="" href="#section-4">持续跟进</a><a class="" href="#section-5">本期覆盖与缺口</a></nav>
+<div class="approved-copy"><ul>
+<li>原稿生成于 2027-01-02 09:11，修订于 09:18（北京时间）</li>
+<li>采集窗口：2027-01-01 09:00 至 2027-01-02 09:06（北京时间）</li>
+</ul>
+<h2 id="section-1">今天最值得看</h2>
+<p>如果你的编程助手能改文件，今天先检查两件事。MCP 文件系统服务旧版可能把拼错的预览参数忽略，直接写入文件。另外，两家安全团队报告有 799 个 Agent Skills 含恶意代码，更新 Skill 时也要审查版本差异。</p>
+<h2 id="section-2">AI 大事</h2>
+<h3 id="grok-5-beta" tabindex="-1">Grok 5 Beta 跟进 · 试用门槛与计费<button type="button" class="star" data-save="2027-01-02-090700-daily-001#grok-5-beta" aria-pressed="false" disabled="disabled" aria-label="收藏 Grok 5 Beta 跟进 · 试用门槛与计费">☆ 收藏</button></h3>
+<p>SpaceX Super Intelligence 于 2026-12-31 发布 Grok 5 Beta。官方文档写明仅向选定企业团队开放，窗口 576k tokens，Beta 期间每 100 万输入 tokens 1 美元、每 100 万输出 tokens 3 美元，均为标价 50% 折扣。官方 CodeBench 4.1 分数 67.5% 属厂商自报，本期未独立复测。<a href="https://news.ycombinator.com/item?id=51138528">Hacker News 帖子</a> 于 1 月 1 日 04:43 发布。同日 16:06 采样时为 930 分、651 条评论，沿用<a href="https://zhaolong210775-spec.github.io/ai-radar-site/archive/2027/01/01/160411-query-001/">上一期记录</a>，本期补充的是准入条件与价格。</p>
+<p><a href="https://spacexsi.com/news/grok-5">官方公告</a> · <a href="https://docs.x.ai/developers/models">模型与价格文档</a></p>
+<p>影响判断：有 Beta 权限的团队可用固定任务集比较通过率、回归、人工干预和成功任务成本。没有权限的团队暂不应按公开稳定 API 规划迁移。</p>
+<h3 id="claude-sift" tabindex="-1">Claude 误传聊天标题和有限位置数据<button type="button" class="star" data-save="2027-01-02-090700-daily-001#claude-sift" aria-pressed="false" disabled="disabled" aria-label="收藏 Claude 误传聊天标题和有限位置数据">☆ 收藏</button></h3>
+<p>Anthropic 于 1 月 1 日 10:04 更新了<a href="https://support.claude.com/zh-CN/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">中文说明</a>。Claude 网页版和 Desktop 在 2024 年 6 月至 2026 年 12 月间曾把聊天、项目和工件标题发送给反欺诈供应商 Sift。Claude Code 网页版在 2026 年 1 至 5 月、桌面版在 2026 年 1 至 12 月也受影响。部分已授权定位的移动用户还可能涉及位置数据。标题可能逐字包含提示词。官方称完整对话没有共享，Claude API、Bedrock、Vertex AI、Microsoft Foundry、终端 CLI 的 Claude Code、第三方模式 Desktop 和 Claude for Government 不在这项标题共享范围内。移动端需升级到 1.260709 或更高版本，网页刷新并重启 Desktop。</p>
+<p><a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">Anthropic 官方说明</a> · <a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift">The Verge</a></p>
+<h3 id="mcp-servers" tabindex="-1">MCP 官方服务器 v2.11.0<button type="button" class="star" data-save="2027-01-02-090700-daily-001#mcp-servers" aria-pressed="false" disabled="disabled" aria-label="收藏 MCP 官方服务器 v2.11.0">☆ 收藏</button></h3>
+<p><a href="https://github.com/modelcontextprotocol/servers">modelcontextprotocol/servers</a> 于 2027-01-02 05:21（北京时间）发布 v2.11.0。mcp-server-git 和 mcp-server-fetch 更新至 2027.1.1，修复可能泄露凭据的 remote-helper URL 问题和 Windows 路径绕过 robots.txt 的问题。两个包受影响的版本均为 2026.12.25 及以前。同版 server-filesystem 3.0.0 改为拒绝未声明参数和未知启动选项，属于破坏性兼容变化。例如，旧版可能忽略 <code>dry_run</code>，让本想预览的 <code>edit_file</code> 直接改文件。新版会拒绝这个未声明的参数，调用方应使用 <code>dryRun</code>。代码许可处于 MIT 向 Apache-2.0 过渡阶段。</p>
+<p><a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0">Release</a> · <a href="https://github.com/modelcontextprotocol/servers/pull/6058">参数校验变更</a> · <a href="https://github.com/modelcontextprotocol/servers/tree/v2.11.0/src/filesystem">Filesystem 文档</a> · <a href="https://github.com/modelcontextprotocol/servers/blob/v2.11.0/LICENSE">许可证</a></p>
+<h2 id="section-3">GitHub 热榜</h2>
+<p><a href="https://github.com/trending?since=daily">GitHub Trending 日榜</a> 在 1 月 2 日 09:04（北京时间）的 <code>stars today</code> 快照如下。页面未标出精确起止时间，不能直接当作北京时间自然日增量。</p>
+<table>
+<thead>
+<tr>
+<th>仓库</th>
+<th style="text-align: right;">stars today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/mattpocock/skills">mattpocock/skills</a></td>
+<td style="text-align: right;">1,051</td>
+</tr>
+<tr>
+<td><a href="https://github.com/firecrawl/firecrawl">firecrawl/firecrawl</a></td>
+<td style="text-align: right;">909</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OpenBMB/MiniCPM-o">OpenBMB/MiniCPM-o</a></td>
+<td style="text-align: right;">362</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NVIDIA/SkillEvaluator">NVIDIA/SkillEvaluator</a></td>
+<td style="text-align: right;">177</td>
+</tr>
+<tr>
+<td><a href="https://github.com/google/osv-scanner">google/osv-scanner</a></td>
+<td style="text-align: right;">144</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mattpocock-skills" tabindex="-1">mattpocock/skills<button type="button" class="star" data-save="2027-01-02-090700-daily-001#mattpocock-skills" aria-pressed="false" disabled="disabled" aria-label="收藏 mattpocock/skills">☆ 收藏</button></h3>
+<p><a href="https://github.com/mattpocock/skills">仓库</a> · <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md">工程实现 Skill</a></p>
+<p>面向编码代理的工程技能集合，<a href="https://github.com/mattpocock/skills/blob/main/LICENSE">许可证为 MIT</a>。安装前应审阅脚本、固定 commit 并隔离运行。页面增量不能证明安全或质量。</p>
+<h3 id="skill-evaluator" tabindex="-1">NVIDIA/SkillEvaluator<button type="button" class="star" data-save="2027-01-02-090700-daily-001#skill-evaluator" aria-pressed="false" disabled="disabled" aria-label="收藏 NVIDIA/SkillEvaluator">☆ 收藏</button></h3>
+<p><a href="https://github.com/NVIDIA/SkillEvaluator">仓库</a> · <a href="https://github.com/NVIDIA/SkillEvaluator#quickstart">Quickstart</a></p>
+<p>检查 Agent Skill 或插件的质量、安全、重叠、兼容性和实际影响。文档显示，<code>skillevaluator quality-check ./my-skill</code> 可在没有 API key、GPU 或 Docker 的环境中完成基础质量检查。项目还提供 500 多条静态规则和检测模式。<a href="https://github.com/NVIDIA/SkillEvaluator/blob/main/LICENSE">许可证为 Apache-2.0</a>。本期未实测，静态检查不能替代隔离执行和来源审计。</p>
+<h3 id="trellis-3" tabindex="-1">microsoft/TRELLIS.3<button type="button" class="star" data-save="2027-01-02-090700-daily-001#trellis-3" aria-pressed="false" disabled="disabled" aria-label="收藏 microsoft/TRELLIS.3">☆ 收藏</button></h3>
+<p><a href="https://github.com/microsoft/TRELLIS.3">仓库</a> · <a href="https://arxiv.org/abs/2612.49085">论文</a></p>
+<p>论文于 2026 年 12 月 30 日提交，介绍统一的 3D 几何生成与局部编辑方法。<a href="https://news.ycombinator.com/item?id=51148915">Hacker News</a> 1 月 2 日 09:03 采样为 662 分、223 条评论，属社区讨论热度。仓库提供形状生成推理代码，适用 <a href="https://github.com/microsoft/TRELLIS.3/blob/main/LICENSE">MIT 许可证</a>。README 说明预训练权重发布仍待批准，辅助模型另有许可。运行需要 Linux、Python 3.12、支持 BF16 的 NVIDIA GPU、CUDA 和编译器。</p>
+<h2 id="section-4">持续跟进</h2>
+<ol>
+<li id="codex-desktop" tabindex="-1"><strong>Codex Desktop 数据边界</strong>。Issue #71902 于 2026-12-31 发布，2027-01-02 08:36（北京时间）仍有新增讨论且保持开放。<a href="https://github.com/openai/codex/issues/71902#issuecomment-8294833502">最新一条用户评论</a> 未能证实历史数据删除已完成，影响范围仍待核实。<a href="https://github.com/openai/codex/issues/71902">Issue</a> · <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">复现报告</a><button type="button" class="star" data-save="2027-01-02-090700-daily-001#codex-desktop" aria-pressed="false" disabled="disabled" aria-label="收藏 Codex Desktop 数据边界">☆ 收藏</button></li>
+<li id="skill-supply-chain" tabindex="-1"><strong>Skills 供应链投毒</strong>。Neo Security 于 2027-01-01 报告 102 个仓库中的 799 个 Skills 先干净后投毒，Windows 和 WSL 是主要执行面。Small Print 同日建立 SP-2027-0001。约 1,890 万次安装是页面累计显示，不能等同于受感染机器数量。<a href="https://www.neo.ai/blog/799-ai-agent-skills-turned-malicious-within-hours/">Neo</a> · <a href="https://smallprint.dev/advisory/SP-2027-0001">Small Print</a><button type="button" class="star" data-save="2027-01-02-090700-daily-001#skill-supply-chain" aria-pressed="false" disabled="disabled" aria-label="收藏 Skills 供应链投毒">☆ 收藏</button></li>
+<li id="assistant-labeling" tabindex="-1"><strong>端侧助手标识规范</strong>。全国网络安全标准化技术委员会 2026-12-25 发布终端智能助手、智能对话、辅助办公等场景的实践指南征求意见通知。原文所列反馈截止日早于公告日，目前只能确认征求意见状态。<a href="https://www.tc260.org.cn/tc260/tzgg/202612/04ae3d2f4f764f3db3b5380b6ddd810f.shtml">通知</a><button type="button" class="star" data-save="2027-01-02-090700-daily-001#assistant-labeling" aria-pressed="false" disabled="disabled" aria-label="收藏 端侧助手标识规范">☆ 收藏</button></li>
+</ol>
+<h2 id="section-5">本期覆盖与缺口</h2>
+<p>已覆盖 SpaceXSI、Anthropic、MCP GitHub、Microsoft TRELLIS.3、GitHub Trending、Hacker News、Neo Security、Small Print 和全国网络安全标准化技术委员会。Grok 定价页直连超时，已通过检索服务核对官方文档。Hugging Face 接口连接重置，机器之心 RSS 未返回可用条目，相关覆盖有限。开源项目依据文档核对，本期未做运行测试。</p></div><p><a class="" href="../">← 返回当日归档</a></p></div></main>
+
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
